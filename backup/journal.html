@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tharaka 'Nit - The Journal</title>
+  <link rel="stylesheet" href="css/journal.css">
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo-link">
+        <h1 class="logo">
+          <span class="b">T</span><span class="y">H</span><span class="c">A</span><span class="p">R</span><span class="b">A</span><span class="y">K</span><span class="c">A</span>
+          <span class="space"></span>
+          <span class="c">'</span><span class="p">N</span><span class="y">I</span><span class="b">T</span>
+        </h1>
+      </a>
+      <nav>
+        <a href="index.html"><span>00</span> Cover</a>
+        <a href="kept-in-26.html"><span>01</span> Kept in '26</a>
+        <a href="journal.html" class="active"><span>02</span> Journal</a>
+        <a href="clubs.html"><span>03</span> Clubs</a>
+        <a href="collective.html"><span>04</span> Collective</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <p class="label">02 / Dispatch &amp; Scrapbook</p>
+    <h2>The Journal</h2>
+
+    <!-- Corkboard tickets: click to mark as going -->
+    <section class="board">
+      <div class="ticket">
+        <div class="ticket-main">
+          <h3>Finals Revision Night</h3>
+          <p>Group study in the library. Bring snacks and good vibes.</p>
+          <small>Fri, 7 PM - Main Library</small>
+        </div>
+        <div class="ticket-stub">
+          <span class="badge">01 //</span>
+          <div class="barcode"></div>
+        </div>
+        <span class="stamp">GOING ✓</span>
+      </div>
+
+      <div class="ticket">
+        <div class="ticket-main">
+          <h3>Campus Tales Open Mic</h3>
+          <p>Share a story, poem or joke about life at Chuka.</p>
+          <small>Sat, 5 PM - Student Centre</small>
+        </div>
+        <div class="ticket-stub">
+          <span class="badge">02 //</span>
+          <div class="barcode"></div>
+        </div>
+        <span class="stamp">GOING ✓</span>
+      </div>
+
+      <div class="ticket">
+        <div class="ticket-main">
+          <h3>Chuka Falls Day Trip</h3>
+          <p>A group hike to the falls. Wear good shoes.</p>
+          <small>Sun, 8 AM - Main Gate</small>
+        </div>
+        <div class="ticket-stub">
+          <span class="badge">03 //</span>
+          <div class="barcode"></div>
+        </div>
+        <span class="stamp">GOING ✓</span>
+      </div>
+    </section>
+
+    <!-- Essays and photos -->
+    <div class="content">
+      <section class="cards">
+        <article class="card">
+          <p class="label">02 / Sub-dispatch</p>
+          <h3>The Little Things</h3>
+          <p>There are stories in the things we overlook.</p>
+          <button class="read-btn" data-essay="little">Read essay</button>
+        </article>
+
+        <article class="card">
+          <p class="label">03 / Journal</p>
+          <h3>Ndagani After Hours</h3>
+          <p>Our late-night reflections and notes.</p>
+          <button class="read-btn" data-essay="ndagani">Read essay</button>
+        </article>
+      </section>
+
+      <aside class="photos">
+        <div class="polaroid p1">
+          <span class="tape tape-yellow"></span>
+          <img src="images/photo1.jpg" alt="Students studying at a table">
+        </div>
+        <div class="polaroid p2">
+          <span class="tape tape-cream"></span>
+          <img src="images/photo2.jpg" alt="Friends on a campus path">
+        </div>
+        <div class="polaroid p3">
+          <span class="tape tape-pink"></span>
+          <img src="images/photo3.jpg" alt="Umbrella shelter on the lawn">
+        </div>
+
+        <p class="sticky sticky1">Feeling bored on a friday<br>Lets go outside</p>
+        <p class="sticky sticky2">To<br>the campus<br>To another year!</p>
+      </aside>
+    </div>
+
+    <!-- Poll -->
+    <section class="poll">
+      <p class="label">Live campus poll</p>
+      <h3>11 PM Exam-Week Fuel: what gets you through?</h3>
+
+      <button class="poll-option" data-option="chai">
+        <span class="poll-name">Chai &amp; chapo</span>
+        <span class="poll-bar"><span class="poll-fill"></span></span>
+        <span class="poll-percent">0%</span>
+      </button>
+
+      <button class="poll-option" data-option="noodles">
+        <span class="poll-name">Indomie</span>
+        <span class="poll-bar"><span class="poll-fill"></span></span>
+        <span class="poll-percent">0%</span>
+      </button>
+
+      <button class="poll-option" data-option="energy">
+        <span class="poll-name">Energy drink</span>
+        <span class="poll-bar"><span class="poll-fill"></span></span>
+        <span class="poll-percent">0%</span>
+      </button>
+
+      <button class="poll-option" data-option="coffee">
+        <span class="poll-name">Strungi</span>
+        <span class="poll-bar"><span class="poll-fill"></span></span>
+        <span class="poll-percent">0%</span>
+      </button>
+
+      <p class="poll-total" id="poll-total"></p>
+    </section>
+
+    <!-- Secret Admirer wall -->
+    <section class="secret-wall">
+      <p class="label">Anonymous</p>
+      <h3>Secret Admirer Wall</h3>
+
+      <div class="secret-form">
+        <textarea id="note-text" placeholder="Write your anonymous note..."></textarea>
+        <input type="text" id="note-ps" placeholder="Hidden P.S. (optional)">
+        <button id="post-btn">Post note</button>
+        <p id="note-error"></p>
+      </div>
+
+      <div id="notes-list">
+        <div class="secret">
+          <p>To the girl who always wears low rise jeans: your smile makes Monday lectures bearable.</p>
+          <p class="ps">P.S. I'm the one with the white backpack.</p>
+          <button class="unseal-btn">Unseal P.S.</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Essay modal -->
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <button class="modal-close" id="modal-close">Close ✕</button>
+      <h3 id="modal-title"></h3>
+      <p id="modal-text"></p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <p>THARAKA 'NIT - Issue 01 // Chuka, Dec 2026</p>
+      <div class="footer-links">
+        <a href="index.html">Cover</a>
+        <a href="kept-in-26.html">Kept in '26</a>
+        <a href="journal.html">Journal</a>
+        <a href="clubs.html">Clubs</a>
+        <a href="collective.html">Collective</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/journal.js"></script>
+</body>
+</html>
