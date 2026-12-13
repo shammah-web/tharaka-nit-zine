@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KEPT IN '26 — THARAKA 'NIT Time Capsule</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f5f3ed;--card:#e9e5da;--ink:#1d1d1d;--pink:#e82a7d;--yellow:#f8d02e;--line:#cdc8bb;
+  --serif:"DM Serif Display",Georgia,serif;--mono:"IBM Plex Mono",monospace;--sans:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper) radial-gradient(#dcd8cd 1px,transparent 1px) 0 0/22px 22px;color:var(--ink);font-family:var(--sans)}
+.wrap{width:min(calc(100% - clamp(32px,8vw,144px)),1760px);margin-inline:auto}
+.label,.strip,label,legend{font:11px var(--mono);text-transform:uppercase}
+
+/* Header */
+.strip{background:var(--card);border-bottom:1px solid var(--line);padding:6px 0;color:#555}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding:22px 0}
+.logo{display:flex;text-decoration:none;color:var(--ink);font:30px/1 var(--serif)}
+.logo span{background:var(--yellow);padding:2px 4px;transform:rotate(-3deg)}
+.logo span:nth-child(even){background:var(--ink);color:#fff;transform:rotate(3deg)}
+.logo span:nth-child(3n){background:#e9e5da;color:var(--ink)}
+.logo span:nth-child(5),.logo span:last-child{background:var(--pink);color:#fff}
+.logo .gap{margin-left:12px}
+nav ul{display:flex;flex-wrap:wrap;list-style:none;gap:6px;border:1px solid var(--line);border-radius:30px;padding:4px}
+nav a{display:block;padding:5px 11px;border-radius:20px;color:var(--ink);text-decoration:none;font-size:12px}
+nav a[aria-current]{background:var(--ink);color:var(--yellow);font-weight:700}
+nav a:hover,nav a:focus-visible{background:var(--yellow);color:var(--ink)}
+nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+
+/* Form and vault */
+.top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.seal,.vault{border-radius:14px;padding:16px}
+.seal{background:var(--ink);color:#fff}
+.tag{display:inline-block;background:var(--yellow);color:var(--ink);padding:3px 8px;transform:rotate(-2deg);font:700 11px var(--mono)}
+h1{font:34px var(--serif);margin-top:6px}
+.sub{font:italic 13px var(--serif);margin-bottom:14px}
+.fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
+label{display:grid;gap:4px;color:#bbb}
+input,select,textarea{width:100%;background:#333;color:#fff;border:1px solid #555;border-radius:6px;padding:6px;font:12px var(--sans)}
+textarea{height:46px;resize:vertical}
+.photo-field{margin-top:10px}
+.form-status{min-height:1.2em;margin-top:8px;color:var(--yellow);font-size:12px}
+.seal button{width:100%;margin-top:10px;padding:8px;border:0;border-radius:20px;background:var(--yellow);font:700 12px var(--sans);cursor:pointer}
+.vault{background:var(--card);border:1px solid var(--line)}
+h2{font:24px var(--serif);margin:6px 0}
+.vault>p{font-size:12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.stats div{border:2px dashed #888;border-radius:6px;text-align:center;padding:10px;display:flex;flex-direction:column-reverse}
+.stats dt{font:10px var(--mono);text-transform:uppercase}
+.stats dd{font:30px var(--serif)}
+.stats div+div{border-color:var(--pink)}
+.stats div+div dd{color:var(--pink)}
+fieldset{border:0}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.filters button{padding:5px 9px;border:1px solid var(--line);border-radius:20px;background:transparent;font:11px var(--sans);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--yellow)}
+
+/* Scraps */
+.bar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:24px 0 28px}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 14px}
+.scrap{position:relative;display:flex;flex-direction:column;gap:12px;min-width:0;min-height:210px;padding:78px 14px 14px;background:#fbf9f4;border:1px solid var(--line);box-shadow:0 6px 12px #0002;transform:rotate(-3deg);transition:transform .2s;cursor:pointer}
+.scrap:nth-child(3n+2){background:var(--ink);color:#fff;border-block:12px dashed #ddd;transform:rotate(-2deg)}
+.scrap:nth-child(3n){background:#fce588;transform:rotate(3deg)}
+.scrap.straight{transform:none}
+.scrap[hidden]{display:none}
+.scrap::before{content:"";position:absolute;top:-10px;left:45%;width:48px;height:16px;background:var(--yellow);opacity:.8}
+.scrap blockquote{font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+mark{background:#fff27a;color:var(--ink);padding:0 2px}
+.scrap:nth-child(3n+2) mark{background:var(--pink);color:#fff}
+.scrap:nth-child(3n) mark{background:#c8ee75}
+.tags{display:flex;flex-wrap:wrap;gap:5px;list-style:none;font:10px var(--mono)}
+.tags li{padding:2px 7px;border-radius:10px;background:#8883}
+.scrap footer{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px;border-top:1px solid #8886;font-size:11px}
+.relive{padding:3px 8px;border:1px solid #8886;border-radius:12px;background:transparent;color:inherit;font-size:11px;cursor:pointer}
+
+/* Photos */
+.photo{position:absolute;z-index:1;top:-26px;right:22px;width:88px;height:100px;margin:0;padding:5px 5px 18px;background:#fff;box-shadow:0 4px 10px #0004;font:9px var(--mono);color:#555;overflow:hidden;transform:rotate(-6deg)}
+.photo img{position:absolute;top:5px;left:5px;width:78px;height:77px;object-fit:cover}
+.photo figcaption{position:absolute;bottom:4px;left:6px}
+.scrap:nth-child(3n+2) .photo{transform:rotate(5deg)}
+.scrap:nth-child(3n) .photo{transform:rotate(3deg)}
+
+/* Contact */
+.contact{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-block:30px;padding:16px 18px;background:var(--ink);color:#fff;border-radius:14px}
+.contact p{font-size:12px}
+.contact a{padding:8px 14px;border-radius:20px;background:var(--pink);color:#fff;font:700 12px var(--sans);text-decoration:none}
+.contact-actions{display:flex;flex-wrap:wrap;gap:8px}
+.contact-actions a:nth-child(2){background:#f8f5ec;color:var(--ink)}
+.contact-actions a:nth-child(3){background:var(--yellow);color:var(--ink)}
+
+@media(min-width:1101px){
+  .strip{padding:8px 0;font-size:12px}
+  header .wrap{padding:26px 0}
+  .logo{font-size:34px}
+  nav a{padding:7px 13px;font-size:13px}
+  .top{gap:24px;margin-top:28px}
+  .seal,.vault{padding:24px;border-radius:18px}
+  .tag{font-size:12px}
+  h1{font-size:42px}
+  .sub{font-size:15px;margin-bottom:18px}
+  label{font-size:12px}
+  .fields{gap:12px;margin-bottom:14px}
+  input,select,textarea{padding:9px;font-size:14px}
+  textarea{height:64px}
+  .seal button{padding:11px;font-size:14px}
+  h2{font-size:28px}
+  .vault>p{font-size:14px}
+  .stats{gap:14px;margin:20px 0;padding-bottom:20px}
+  .stats div{padding:14px}
+  .stats dt{font-size:11px}
+  .stats dd{font-size:36px}
+  .filters{gap:8px;margin-top:12px}
+  .filters button{padding:7px 12px;font-size:12px}
+  .bar{margin:30px 0 34px;font-size:12px}
+  .board{gap:48px 24px}
+  .scrap{gap:14px;min-height:250px;padding:78px 20px 20px}
+  .scrap>.label{font-size:12px}
+  .scrap blockquote{font-size:15px}
+  .tags{font-size:11px}
+  .scrap footer{font-size:12px}
+  .relive{font-size:12px}
+  .photo{width:104px;height:116px;right:24px}
+  .photo img{width:94px;height:93px}
+  .contact{margin-block:38px;padding:22px 26px}
+  .contact p{font-size:14px}
+  .contact a{padding:10px 16px;font-size:14px}
+}
+
+@media(max-width:1100px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.top{grid-template-columns:1fr}}
+@media(max-width:760px){.top,.board{grid-template-columns:1fr}.board{row-gap:42px}.scrap{padding:78px 14px 14px}.fields{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.scrap,.scrap:nth-child(3n+2),.scrap:nth-child(3n){transform:none}.photo{margin-inline:auto}}
+@media(max-width:360px){.logo{font-size:25px}.logo .gap{margin-left:8px}}
+</style>
+</head>
+<body>
+<div class="strip"><p class="wrap">Issue 01 // Chuka — Dec 2026 // 01 / The Time Capsule</p></div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Tharaka 'Nit home">
+      <span>T</span><span>H</span><span>A</span><span>R</span><span>A</span><span>K</span><span>A</span><span class="gap">'</span><span>N</span><span>I</span><span>T</span>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html">Cover</a></li>
+        <li><a href="kept-in-26.html" aria-current="page">01 Kept in ’26</a></li>
+        <li><a href="journal.html">02 Journal</a></li>
+        <li><a href="index.html#clubs">03 Clubs</a></li>
+        <li><a href="index.html#collective">04 Collective</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="top">
+    <section class="seal" aria-labelledby="seal-title">
+      <p class="tag">01 / Seal a memory</p>
+      <h1 id="seal-title">KEPT IN ’26</h1>
+      <p class="sub">Chuka from a comrade’s eyes</p>
+      <form id="form">
+        <div class="fields">
+          <label>Your handle <input name="handle" placeholder="@shammah" required></label>
+          <label>Category <select name="category"><option>Campus Life</option><option>Late Nights</option><option>Predictions</option></select></label>
+          <label>Tag friends <input name="friends" placeholder="@alex, @brian"></label>
+          <label>Paper style <select name="paper"><option value="#fbf9f4">Lined Cream</option><option value="#fce588">Sticky Yellow</option><option value="#ffd6e7">Soft Pink</option></select></label>
+        </div>
+        <label>Memory / Highlight <textarea name="memory" placeholder="Hiking to the ==Chuka waterfall== with @alex..." required></textarea></label>
+        <label class="photo-field">Photo (optional) <input name="photo" type="file" accept="image/*"></label>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        <button type="submit">Seal into Scrapbook →</button>
+      </form>
+    </section>
+
+    <section class="vault" aria-labelledby="vault-title">
+      <p class="label">Archive // 2026</p>
+      <h2 id="vault-title">The Scrapbook Vault</h2>
+      <p>Every note pinned here is preserved in localStorage</p>
+      <dl class="stats">
+        <div><dt>Memories kept</dt><dd id="count">24</dd></div>
+        <div><dt>Days to Jan 2030</dt><dd id="days">–</dd></div>
+      </dl>
+      <fieldset>
+        <legend>Filter scraps by:</legend>
+        <div class="filters">
+          <button type="button" aria-pressed="true">All Scraps</button>
+          <button type="button" aria-pressed="false">Campus Life</button>
+          <button type="button" aria-pressed="false">Late Nights</button>
+          <button type="button" aria-pressed="false">Predictions</button>
+        </div>
+      </fieldset>
+    </section>
+  </div>
+
+  <section aria-label="Pinned memories">
+    <div class="bar label">
+      <p>Pinned memories // Click any scrap to straighten</p>
+      <p>Showing: <strong id="showing">All Scraps</strong></p>
+    </div>
+
+    <div class="board" id="board">
+      <article class="scrap" data-category="Campus Life">
+        <!-- PHOTO 1 -->
+        <figure class="photo p1"><img src="images/photo-1.jpg" alt="Waterfall surrounded by lush green trees"><figcaption>Chuka Waterfall</figcaption></figure>
+        <p class="label">#01 // Campus Life // Feb 2026</p>
+        <blockquote>“Hiking through the lush greenery to the <mark>Chuka waterfall</mark> with the crew, then cooling off by the water.”</blockquote>
+        <ul class="tags"><li>@shammah</li><li>@travis</li><li>@chuka_crew</li></ul>
+        <footer><span>BY <strong>@shammah</strong></span><button type="button" class="relive">★ Relive (<span>14</span>)</button></footer>
+      </article>
+
+      <article class="scrap" data-category="Late Nights">
+        <!-- PHOTO 2 -->
+        <figure class="photo p2"><img src="images/photo-2.jpg" alt="A quiet campus road on a late-night walk"><figcaption>Late-night walk</figcaption></figure>
+        <p class="label">#02 // Late Nights // Nov 2026</p>
+        <blockquote>“Took a <mark>late-night walk</mark> beneath the campus lights to clear our heads and soothe the mind.”</blockquote>
+        <ul class="tags"><li>@cs_y2</li><li>@dev_lab</li></ul>
+        <footer><span>BY <strong>@cs_y2</strong></span><button type="button" class="relive">★ Relive (<span>37</span>)</button></footer>
+      </article>
+
+      <article class="scrap" data-category="Late Nights">
+        <!-- PHOTO 3 -->
+        <figure class="photo p3"><img src="images/photo-3.jpg" alt="A racing game on screen beside a glowing gaming keyboard and controller"><figcaption>Late-night gaming</figcaption></figure>
+        <p class="label">#03 // Late Nights // Dec 2026</p>
+        <blockquote>“One more race turned into a <mark>late-night gaming session</mark>, with the room glowing red and the keyboard lit up.”</blockquote>
+        <ul class="tags"><li>@chuka_gamer</li></ul>
+        <footer><span>BY <strong>@chuka_gamer</strong></span><button type="button" class="relive">★ Relive (<span>18</span>)</button></footer>
+      </article>
+    </div>
+  </section>
+
+  <section class="contact" aria-labelledby="contact-title">
+    <div>
+      <p class="label">Keep the conversation going</p>
+      <h2 id="contact-title">Contact Us</h2>
+      <p>Have a story, a question, or something to share?</p>
+    </div>
+    <div class="contact-actions" role="group" aria-label="Contact options">
+      <a href="https://wa.me/254117090500?text=Hello%20THARAKA%20%27NIT%2C%20I%20would%20like%20to%20get%20in%20touch." target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+      <a href="mailto:shammahjoe005@gmail.com" aria-label="Email shammahjoe005@gmail.com">Email</a>
+      <a href="tel:+254117090500">Call 0117090500</a>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const board = $("#board"), form = $("#form");
+let saved = [];
+try { saved = JSON.parse(localStorage.getItem("scraps")) || []; } catch {}
+let filter = "All Scraps";
+
+const formStatus = $("#form-status");
+document.querySelectorAll(".photo img").forEach(image => {
+  const removeUnavailableImage = () => image.remove();
+  image.addEventListener("error", removeUnavailableImage, { once: true });
+  if (image.complete && !image.naturalWidth) removeUnavailableImage();
+});
+
+function add(tag, text, parent) {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  parent.append(el);
+  return el;
+}
+
+// Builds one new scrap. ==words== become highlighted.
+function pin(s) {
+  const card = add("article", "", board);
+  card.className = "scrap";
+  card.dataset.category = s.category;
+  card.style.background = s.paper;
+  card.style.color = "#1d1d1d";
+  if (s.photo) {
+    const photo = add("figure", "", card);
+    photo.className = "photo";
+    const image = add("img", "", photo);
+    image.src = s.photo;
+    image.alt = `Photo attached to memory by ${s.handle}`;
+    add("figcaption", s.handle, photo);
+  }
+  add("p", `#${String(board.children.length).padStart(2, "0")} // ${s.category} // ${s.date}`, card).className = "label";
+  const quote = add("blockquote", "", card);
+  s.memory.split("==").forEach((part, i) => add(i % 2 ? "mark" : "span", part, quote));
+  const tags = add("ul", "", card);
+  tags.className = "tags";
+  s.friends.split(",").filter(f => f.trim()).forEach(f => add("li", f.trim(), tags));
+  const foot = add("footer", "", card);
+  add("strong", "BY " + s.handle, foot);
+  const btn = add("button", "★ Relive (", foot);
+  btn.type = "button";
+  btn.className = "relive";
+  add("span", "0", btn);
+  btn.append(")");
+}
+
+function readPhoto(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("The selected photo could not be read."));
+    reader.onload = () => {
+      const image = new Image();
+      image.onerror = () => reject(new Error("The selected file is not a readable image."));
+      image.onload = () => {
+        const scale = Math.min(1, 640 / Math.max(image.naturalWidth, image.naturalHeight));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+        canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+        const context = canvas.getContext("2d");
+        if (!context) {
+          reject(new Error("Your browser could not prepare the selected photo."));
+          return;
+        }
+        context.drawImage(image, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL("image/jpeg", 0.78));
+      };
+      image.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function refresh() {
+  $("#count").textContent = 24 + saved.length;
+  board.querySelectorAll(".scrap").forEach(c =>
+    c.hidden = filter !== "All Scraps" && c.dataset.category !== filter);
+  $("#showing").textContent = filter;
+}
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const s = Object.fromEntries(new FormData(form));
+  s.date = new Date().toLocaleDateString("en-GB", { month: "short", year: "numeric" });
+  const photoFile = form.elements.photo.files[0];
+  if (photoFile && !photoFile.type.startsWith("image/")) {
+    formStatus.textContent = "Choose an image file for the photo attachment.";
+    return;
+  }
+  if (photoFile && photoFile.size > 8 * 1024 * 1024) {
+    formStatus.textContent = "Please choose a photo smaller than 8 MB.";
+    return;
+  }
+  try {
+    s.photo = photoFile ? await readPhoto(photoFile) : "";
+    const nextSaved = [...saved, s];
+    localStorage.setItem("scraps", JSON.stringify(nextSaved));
+    saved = nextSaved;
+  } catch (error) {
+    formStatus.textContent = error instanceof Error
+      ? `Could not save this memory: ${error.message}`
+      : "Could not save this memory. Check browser storage and try again.";
+    return;
+  }
+  pin(s);
+  form.reset();
+  refresh();
+  formStatus.textContent = "Memory saved to your scrapbook.";
+});
+
+document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
+  filter = b.textContent;
+  document.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  refresh();
+}));
+
+board.addEventListener("click", e => {
+  const btn = e.target.closest(".relive");
+  if (btn) btn.querySelector("span").textContent++;
+  else e.target.closest(".scrap")?.classList.toggle("straight");
+});
+
+$("#days").textContent = Math.max(0, Math.ceil((new Date(2030, 0, 1) - new Date()) / 86400000)).toLocaleString("en");
+saved.forEach(pin);
+refresh();
+</script>
+</body>
+</html>
