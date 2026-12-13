@@ -1,0 +1,75 @@
+/* Journal page only */
+
+.label {
+  color: #777;
+  font-size: 14px;
+}
+
+/* Cork board */
+.board {
+  display: flex;
+  gap: 20px;
+  background-color: #c58a4e;
+  border: 8px solid #b9793a;
+  padding: 25px;
+}
+
+.ticket {
+  flex: 1;
+  background-color: #f3ead3;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.ticket h3 {
+  margin-top: 0;
+  font-size: 14px;
+}
+
+/* Cards and photos side by side */
+.content {
+  display: flex;
+  gap: 40px;
+  margin-top: 30px;
+}
+
+.cards {
+  flex: 1;
+}
+
+.card {
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.card a {
+  color: #555;
+}
+
+/* Photos */
+.photos {
+  flex: 1;
+}
+
+.photos img {
+  width: 45%;
+  background-color: white;
+  padding: 8px;
+  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+  transform: rotate(-3deg);
+}
+
+.photos img:nth-child(2) {
+  transform: rotate(3deg);
+}
+
+.note {
+  display: inline-block;
+  background-color: #f8e98f;
+  padding: 15px;
+  margin: 10px;
+  width: 40%;
+}
