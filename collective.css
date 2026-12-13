@@ -1,0 +1,332 @@
+/* ===== COLORS (change them here, in one place) ===== */
+:root {
+  --cream: #f1ece0;       /* page background */
+  --paper: #faf7ef;       /* light surfaces */
+  --ink: #222222;         /* dark cards, text */
+  --line: #d9d2c0;        /* borders */
+  --pink: #e8336f;        /* buttons */
+  --yellow: #f7c928;      /* badges */
+  --green: #2f6b4f;       /* badge accent */
+}
+
+/* ===== BASICS ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+}
+
+/* ===== HEADER ===== */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Logo: every letter sits on its own cut-out tile */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.logo span {
+  display: inline-block;
+  padding: 2px 6px;
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--ink);
+  background: var(--yellow);
+}
+
+.logo span.gap {
+  width: 8px;
+  padding: 0;
+  background: none;
+}
+
+/* colors repeat: yellow, pink, cream */
+.logo span:nth-child(3n+2) { background: #f4b6c8; }
+.logo span:nth-child(3n+3) { background: #e6dcc3; }
+
+/* small tilts and mixed fonts, like a cut-out note */
+.logo span:nth-child(odd)  { transform: rotate(-3deg); font-family: Georgia, serif; }
+.logo span:nth-child(even) { transform: rotate(2deg);  font-family: "Arial Black", Arial, sans-serif; }
+.logo span:nth-child(4n)   { font-family: "Courier New", monospace; }
+
+.nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nav a {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 13px;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--paper);
+}
+
+.nav a.active {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+/* ===== PAGE LAYOUT ===== */
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px 60px;
+}
+
+/* Title on the left, cards on the right */
+.hero {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.small-label {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  color: #6b6558;
+  margin-bottom: 4px;
+}
+
+h1 {
+  font-size: 44px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+
+.intro {
+  color: #4a4639;
+}
+
+/* ===== CARD GRID (top right) ===== */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  padding-top: 10px;
+}
+
+/* ===== ONE PROFILE CARD ===== */
+.card {
+  position: relative;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.badge {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--yellow);
+  color: var(--ink);
+  font-weight: bold;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--cream);
+}
+
+.card:nth-child(even) .badge {
+  background: var(--pink);
+  color: var(--paper);
+}
+
+.photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #3a3a3a;
+  border: 2px solid var(--yellow);
+}
+
+.card h2 {
+  font-size: 15px;
+}
+
+.card p {
+  font-size: 12px;
+  color: #d9d4c6;
+  min-height: 48px;
+}
+
+/* ===== EDIT FIELDS (only shown while editing) ===== */
+.card label {
+  font-size: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.card input[type="text"],
+.card textarea {
+  width: 100%;
+  padding: 6px;
+  font-family: inherit;
+  font-size: 13px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--yellow);
+  border-radius: 6px;
+}
+
+.card textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+
+.card input[type="file"] {
+  width: 100%;
+  font-size: 11px;
+  color: var(--paper);
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  background: var(--pink);
+  color: var(--paper);
+  border: none;
+  border-radius: 20px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn:hover {
+  opacity: 0.85;
+}
+
+.btn:focus-visible,
+.card input:focus-visible,
+.card textarea:focus-visible,
+.contact input:focus-visible,
+.contact textarea:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.btn.save {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+/* ===== CONTACT & GUESTBOOK (below) ===== */
+.contact {
+  margin-top: 40px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 12px;
+  padding: 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.contact h2 {
+  font-size: 22px;
+}
+
+.contact-sub {
+  font-size: 13px;
+  color: #d9d4c6;
+  margin-bottom: 16px;
+}
+
+.contact label {
+  display: block;
+  font-size: 12px;
+  margin: 12px 0 4px;
+}
+
+.contact input,
+.contact textarea {
+  width: 100%;
+  padding: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  background: #3a3a3a;
+  color: var(--paper);
+  border: 1px solid #555;
+  border-radius: 6px;
+}
+
+.contact textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.contact .btn {
+  margin-top: 16px;
+}
+
+.guestbook h3 {
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+.guest-note {
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+.guest-note strong {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 2px;
+}
+
+/* ===== SMALLER SCREENS ===== */
+@media (max-width: 1000px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .contact {
+    grid-template-columns: 1fr;
+  }
+}
