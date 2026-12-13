@@ -1,65 +1,106 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="css/journal.css">
-        <title>Tharaka Nit Zone</title>
-    </head>
-    <body>
-    <header>
-        <h1>THARAKA 'NIT</h1>
-        <nav>
-            <a href="kept-in-26.html">Kept in 26</a>
-            <a href="journal.html">Journal</a>
-            <a href="clubs.html">clubs.</a>
-            <a href="collective.html">Collective</a>
-        </nav>
-    </header>
-    <main>
-        <p>02 / DISPATCH & SCRAPBOOK</p>
-        <h2>The Journal</h2>
-        <section>
-            <div>
-                <h3>DISPATCH - FINAL REVISIONS</h3>
-                <P>Briefings on the exams, exams will begin on the 21st of January 2027</P>
-                <small>01 Campus, Campus of chuka</small>
-                <span>01 //</span>
-            </div>
-            <div>
-                <h3>CAMPUS TALES</h3>
-                <P>Things you need as a campus comrade to survive for a semester</P>
-                <small>01 Campus, campus of chuka</small>
-                <span>02 //</span>
-            </div>
-            <div>
-                <h3>ADVENTURE, CHUKA FALLS</h3>
-                <P>CHuka falls looking beautiful in this rainy season</P>
-                <small>01 Campus, Campus of chuka</small>
-                <span>03 //</span>
-            </div>
-        </section>
-        <section>
-            <article>
-                <p>02 / Sub-dispatch</p>
-                <h3>The Little Things</h3>
-                <p>There's alot of stories incoming this following year stay tuned</p>
-                <a href="#">Learn more</a>
-            </article>
-            <article>
-                <p>03 / Journal</p>
-                <h3>Ndagani After Hours</h3>
-                <p>Our late night activities, side quests, clubs and events</p>
-                <a href="#">Learn more</a>
-            </article>
-        </section>
-        <aside>
-            <img src="photo1.jpg" alt="Students in library">
-            <img src="photo2.jpg" alt="students in exam hall">
-            <img src="photo3.jpg" alt="students playing football">
-            <p>Too tired for class, go to Mashas</p>
-            <p>To the campus, to another year!</p>
-        </aside>
-    </main>
-    </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tharaka 'Nit - The Journal</title>
+  <link rel="stylesheet" href="css/journal.css">
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <h1 class="logo">
+        <span class="b">T</span><span class="y">H</span><span class="c">A</span><span class="p">R</span><span class="b">A</span><span class="y">K</span><span class="c">A</span>
+        <span class="space"></span>
+        <span class="c">'</span><span class="p">N</span><span class="y">I</span><span class="b">T</span>
+      </h1>
+      <nav>
+        <a href="kept-in-26.html"><span>01</span> Kept in '26</a>
+        <a href="journal.html" class="active"><span>02</span> Journal</a>
+        <a href="clubs.html"><span>04</span> Collective</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <p class="label">02 / Dispatch &amp; Scrapbook</p>
+    <h2>The Journal</h2>
+
+    <section class="board">
+      <div class="ticket">
+        <div class="ticket-main">
+          <h3>Dispatch - Finals Revisions</h3>
+          <p>Briefs are in, notes are flying, and the library lights stay on past midnight.</p>
+          <small>01 Campus, Chuka</small>
+        </div>
+        <div class="ticket-stub">
+          <span class="badge">01 //</span>
+          <div class="barcode"></div>
+        </div>
+      </div>
+
+      <div class="ticket">
+        <div class="ticket-main">
+          <h3>Campus Tales</h3>
+          <p>Small stories from the corridors, canteens and communities.</p>
+          <small>01 Campus, Chuka</small>
+        </div>
+        <div class="ticket-stub">
+          <span class="badge">02 //</span>
+          <div class="barcode"></div>
+        </div>
+      </div>
+
+      <div class="ticket">
+        <div class="ticket-main">
+          <h3>Dispatch - Chuka Falls</h3>
+          <p>A day trip to the falls and what the water taught us.</p>
+          <small>01 Campus, Chuka</small>
+        </div>
+        <div class="ticket-stub">
+          <span class="badge">03 //</span>
+          <div class="barcode"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="content">
+      <section class="cards">
+        <article class="card">
+          <p class="label">02 / Sub-dispatch</p>
+          <h3>The Little Things</h3>
+          <p>There are stories in the things we overlook.</p>
+          <a href="#">Learn more</a>
+        </article>
+
+        <article class="card">
+          <p class="label">03 / Journal</p>
+          <h3>Ndagani After Hours</h3>
+          <p>Our late-night reflections and notes.</p>
+          <a href="#">Learn more</a>
+        </article>
+      </section>
+
+      <aside class="photos">
+        <div class="polaroid p1">
+          <span class="tape tape-yellow"></span>
+          <img src="images/photo1.jpg" alt="Students studying at a table">
+        </div>
+        <div class="polaroid p2">
+          <span class="tape tape-cream"></span>
+          <img src="images/photo2.jpg" alt="Friends on a campus path">
+        </div>
+        <div class="polaroid p3">
+          <span class="tape tape-pink"></span>
+          <img src="images/photo3.jpg" alt="Umbrella shelter on the lawn">
+        </div>
+
+        <p class="note note1">To:<br>late in Library<br>grab noodles</p>
+        <p class="note note2">To<br>the campus<br>To another year!</p>
+      </aside>
+    </div>
+  </main>
+
+</body>
 </html>
