@@ -1,0 +1,268 @@
+/* ========== COLOURS (change them here) ========== */
+:root {
+  --background: #f3efe6;
+  --card: #fbf9f4;
+  --text: #1f1d1a;
+  --grey: #6f6a60;
+  --border: #ddd6c8;
+  --pink: #e8317f;
+  --yellow: #f5c630;
+  --green: #2f6b4a;
+}
+
+/* ========== BASIC RESET ========== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Keeps content centred and not too wide */
+.container {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ========== HEADER ========== */
+.header {
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Logo */
+.logo {
+  font-size: 26px;
+  font-weight: bold;
+  display: flex;
+  gap: 2px;
+}
+
+.logo span {
+  padding: 2px 5px;
+}
+
+.c1 { background: #1f1d1a; color: white; }
+.c2 { background: #e9c9d6; }
+.c3 { background: var(--yellow); }
+.c4 { background: #e4dccb; }
+.c5 { background: var(--pink); color: white; }
+
+/* Navigation */
+.nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nav a {
+  font-size: 13px;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--card);
+}
+
+.nav a:hover {
+  background: #ece6d8;
+}
+
+/* The page you are on */
+.nav a.active {
+  background: var(--text);
+  color: white;
+}
+
+/* ========== TITLE ROW ========== */
+.title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 35px 0 20px;
+}
+
+.small-text {
+  font-size: 13px;
+  color: var(--grey);
+}
+
+h1 {
+  font-size: 34px;
+}
+
+/* ========== PINK BUTTON (used many times) ========== */
+.pink-btn {
+  display: inline-block;
+  background: var(--pink);
+  color: white;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 9px 18px;
+  border-radius: 20px;
+  text-align: center;
+}
+
+.pink-btn:hover {
+  opacity: 0.85;
+}
+
+.pink-btn.full {
+  display: block;   /* makes the button fill the card width */
+}
+
+/* ========== SEARCH + FILTERS ========== */
+.tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+#searchBox {
+  padding: 9px 16px;
+  width: 280px;
+  max-width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--card);
+  font-size: 14px;
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--card);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.filter-btn:hover {
+  background: #ece6d8;
+}
+
+/* The selected filter */
+.filter-btn.active {
+  background: var(--text);
+  color: white;
+}
+
+/* ========== CLUB CARDS ========== */
+.club-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;   /* two columns */
+  gap: 18px;
+  padding-bottom: 50px;
+}
+
+.club-card {
+  display: flex;
+  gap: 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+/* Round badge */
+.badge {
+  width: 80px;
+  height: 80px;
+  flex-shrink: 0;           /* stops the circle from squashing */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+  border: 4px solid #f1e3c0;
+}
+
+.blue  { background: #1d2b44; }
+.green { background: var(--green); }
+.brown { background: #a8541f; }
+
+.club-info h2 {
+  font-size: 18px;
+}
+
+.meets {
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--grey);
+  text-transform: uppercase;
+  margin: 3px 0 8px;
+}
+
+.club-info p {
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.club-info .meets {
+  margin-bottom: 8px;
+}
+
+/* Message when no club matches */
+.no-results {
+  display: none;            /* hidden until JavaScript shows it */
+  text-align: center;
+  color: var(--grey);
+  padding: 30px 0 50px;
+}
+
+/* ========== FOOTER ========== */
+.footer {
+  background: var(--text);
+  color: white;
+  padding: 20px 0;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ========== MOBILE ========== */
+/* When the screen is narrower than 700px, use one column */
+@media (max-width: 700px) {
+  .club-grid {
+    grid-template-columns: 1fr;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+}

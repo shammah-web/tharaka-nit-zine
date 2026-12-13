@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Clubs - Tharaka 'Nit</title>
+
+  <!-- Connects the CSS file (the design) -->
+  <link rel="stylesheet" href="clubs.css">
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header">
+    <div class="container header-inner">
+
+      <!-- Logo: each letter is a coloured block -->
+      <a href="index.html" class="logo">
+        <span class="c1">T</span><span class="c2">H</span><span class="c3">A</span><span class="c4">R</span><span class="c5">A</span><span class="c1">K</span><span class="c2">A</span>
+        <span class="c3">'</span><span class="c4">N</span><span class="c5">I</span><span class="c1">T</span>
+      </a>
+
+      <!-- Navigation links -->
+      <nav class="nav">
+        <a href="kept-in-26.html">01 Kept in '26</a>
+        <a href="journal.html">02 Journal</a>
+        <a href="clubs.html" class="active">03 Clubs</a>
+        <a href="collective.html">04 Collective</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="container">
+
+    <!-- Title row -->
+    <div class="title-row">
+      <div>
+        <p class="small-text">03 / Campus crew</p>
+        <h1>Campus Clubs</h1>
+      </div>
+      <!-- Change the email to yours -->
+      <a href="mailto:you@example.com?subject=Register my club" class="pink-btn">+ Register a Club</a>
+    </div>
+
+    <!-- Search box and filter buttons -->
+    <div class="tools">
+      <input type="text" id="searchBox" placeholder="Search clubs or groups...">
+
+      <div class="filters">
+        <button class="filter-btn active" data-category="all">All</button>
+        <button class="filter-btn" data-category="tech">Tech &amp; Coding</button>
+        <button class="filter-btn" data-category="outdoors">Outdoors</button>
+        <button class="filter-btn" data-category="arts">Arts &amp; Zine</button>
+      </div>
+    </div>
+
+    <!-- ========== CLUB CARDS ==========
+         To add a new club: copy one whole <div class="club-card"> block,
+         paste it below, then change the text.
+         data-category must be: tech, outdoors or arts -->
+    <section class="club-grid">
+
+      <!-- Club 1 -->
+      <div class="club-card" data-category="tech">
+        <div class="badge blue">💻</div>
+        <div class="club-info">
+          <h2>DEV // 01</h2>
+          <p class="meets">Tuesdays · 5:00 PM · LB3</p>
+          <p>Learn to code with friends. Weekly workshops and project help for all levels.</p>
+          <a href="https://chat.whatsapp.com/HRu5gCS2izOIjlm0PgT0Ke" target="_blank" class="pink-btn full">Join WhatsApp Group ↗</a>
+        </div>
+      </div>
+
+      <!-- Club 2 -->
+      <div class="club-card" data-category="outdoors">
+        <div class="badge green">⛰️</div>
+        <div class="club-info">
+          <h2>HIKE // 02</h2>
+          <p class="meets">Saturdays · 6:30 AM · Main Gate</p>
+          <p>Trails, views and good company. Monthly hikes, all paces welcome.</p>
+          <a href="https://chat.whatsapp.com/CRiyuf9kcMYAIWUNmjcJ1R" target="_blank" class="pink-btn full">Join WhatsApp Group ↗</a>
+        </div>
+      </div>
+
+      <!-- Club 3 -->
+      <div class="club-card" data-category="arts">
+        <div class="badge brown">📖</div>
+        <div class="club-info">
+          <h2>ZINE // 03</h2>
+          <p class="meets">Thursdays · 4:00 PM · Art Room</p>
+          <p>Write, draw and take photos for our printed campus zine.</p>
+          <a href="https://chat.whatsapp.com/CHFPtHCN8V0JFnE7n5doMB" target="_blank" class="pink-btn full">Join WhatsApp Group ↗</a>
+        </div>
+      </div>
+
+      <!-- Club 4 -->
+      <div class="club-card" data-category="arts">
+        <div class="badge green">☕</div>
+        <div class="club-info">
+          <h2>The Collective</h2>
+          <p class="meets">Wednesdays · 6:00 PM · Student Centre</p>
+          <p>The creatives behind this site. Writers, photographers and designers.</p>
+          <a href="https://chat.whatsapp.com/IFYHUAh5sr9EG7fsEFtT0e" target="_blank" class="pink-btn full">Join WhatsApp Group ↗</a>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Shown by JavaScript when nothing matches -->
+    <p id="noResults" class="no-results">No clubs found. Try another search.</p>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <strong>Contact Us</strong>
+      <a href="mailto:you@example.com" class="pink-btn">Contact Us</a>
+    </div>
+  </footer>
+
+  <!-- Connects the JavaScript file (the behaviour) -->
+  <script src="clubs.js"></script>
+</body>
+</html>
