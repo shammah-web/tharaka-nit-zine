@@ -17,7 +17,7 @@ header {
 }
 
 .header-inner {
-  max-width: 1000px;
+  max-width: 1440px;
   margin: 0 auto;
   padding: 25px 20px;
   display: flex;
@@ -87,7 +87,7 @@ nav a.active span {
 
 /* ---------- Main ---------- */
 main {
-  max-width: 1000px;
+  max-width: 1440px;
   margin: 0 auto;
   padding: 10px 20px 60px;
 }
@@ -282,6 +282,7 @@ h2 {
   flex: 1;
   position: relative;
   height: 420px;
+  overflow-x: clip;
 }
 
 .polaroid {
@@ -540,7 +541,7 @@ footer {
 }
 
 .footer-inner {
-  max-width: 1000px;
+  max-width: 1440px;
   margin: 0 auto;
   padding: 25px 20px;
   display: flex;
@@ -574,4 +575,10 @@ footer {
   .logo { font-size: 24px; }
   .poll-name { width: 100px; }
   .footer-links a { margin: 0 15px 0 0; }
+}
+
+@media (max-width: 360px) {
+  .logo { font-size: 20px; }
+  .logo span { padding-inline: 3px; }
+  .logo .space { width: 6px; }
 }

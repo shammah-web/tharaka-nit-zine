@@ -39,6 +39,8 @@ body {
   display: flex;
   align-items: center;
   gap: 2px;
+  color: inherit;
+  text-decoration: none;
 }
 
 .logo span {
@@ -90,17 +92,26 @@ body {
 
 /* ===== PAGE LAYOUT ===== */
 .page {
-  max-width: 1200px;
+  max-width: 1600px;
   margin: 0 auto;
-  padding: 32px 24px 60px;
+  padding: 40px clamp(18px, 2.4vw, 36px) 72px;
 }
 
-/* Title on the left, cards on the right */
-.hero {
+.collective-layout {
   display: grid;
-  grid-template-columns: 260px 1fr;
-  gap: 32px;
-  align-items: start;
+  grid-template-columns: minmax(0, 1.2fr) minmax(360px, 0.8fr);
+  gap: clamp(24px, 2.8vw, 40px);
+  align-items: stretch;
+}
+
+.collective-main {
+  min-width: 0;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
 .small-label {
@@ -112,9 +123,9 @@ body {
 }
 
 h1 {
-  font-size: 44px;
+  font-size: clamp(40px, 6vw, 64px);
   font-weight: 900;
-  letter-spacing: -1px;
+  letter-spacing: -2px;
   line-height: 1.1;
   margin-bottom: 8px;
 }
@@ -123,31 +134,73 @@ h1 {
   color: #4a4639;
 }
 
-/* ===== CARD GRID (top right) ===== */
-.card-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
-  padding-top: 10px;
+.hero-text,
+.card-grid,
+.contact {
+  text-align: left;
 }
 
-/* ===== ONE PROFILE CARD ===== */
+.hero-text .small-label {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 3px;
+  background: var(--yellow);
+  color: var(--ink);
+  letter-spacing: 1px;
+  transform: rotate(-1deg);
+}
+
+.hero-text h1::after {
+  display: block;
+  width: 62px;
+  height: 6px;
+  margin-top: 12px;
+  border-radius: 6px;
+  background: var(--pink);
+  content: "";
+  transform: rotate(-2deg);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding: 8px 0 0;
+}
+
 .card {
   position: relative;
-  background: var(--ink);
-  color: var(--paper);
-  border-radius: 12px;
-  padding: 12px;
+  background: linear-gradient(155deg, #fffdf8 0%, var(--paper) 72%);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--yellow);
+  border-radius: 14px;
+  padding: 14px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   min-width: 0;
+  box-shadow: 0 8px 24px rgba(34, 34, 34, 0.08);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.card:nth-child(2) {
+  border-top-color: var(--pink);
+}
+
+.card:nth-child(3) {
+  border-top-color: var(--green);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 28px rgba(34, 34, 34, 0.13);
 }
 
 .badge {
   position: absolute;
-  top: -10px;
-  right: -10px;
+  top: 20px;
+  right: 20px;
   width: 30px;
   height: 30px;
   border-radius: 50%;
@@ -158,7 +211,7 @@ h1 {
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 3px solid var(--cream);
+  border: 3px solid var(--paper);
 }
 
 .card:nth-child(even) .badge {
@@ -168,52 +221,22 @@ h1 {
 
 .photo {
   width: 100%;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
-  border-radius: 8px;
-  background: #3a3a3a;
-  border: 2px solid var(--yellow);
+  border-radius: 10px;
+  background: #e6dcc3;
+  box-shadow: inset 0 0 0 1px rgba(34, 34, 34, 0.08);
 }
 
 .card h2 {
-  font-size: 15px;
+  font-size: 19px;
+  line-height: 1.2;
 }
 
 .card p {
-  font-size: 12px;
-  color: #d9d4c6;
-  min-height: 48px;
-}
-
-/* ===== EDIT FIELDS (only shown while editing) ===== */
-.card label {
-  font-size: 11px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.card input[type="text"],
-.card textarea {
-  width: 100%;
-  padding: 6px;
-  font-family: inherit;
-  font-size: 13px;
-  background: var(--paper);
-  color: var(--ink);
-  border: 2px solid var(--yellow);
-  border-radius: 6px;
-}
-
-.card textarea {
-  resize: vertical;
-  min-height: 70px;
-}
-
-.card input[type="file"] {
-  width: 100%;
-  font-size: 11px;
-  color: var(--paper);
+  font-size: 14px;
+  color: #6b6558;
+  min-height: 42px;
 }
 
 /* ===== BUTTONS ===== */
@@ -241,21 +264,16 @@ h1 {
   outline-offset: 2px;
 }
 
-.btn.save {
-  background: var(--yellow);
-  color: var(--ink);
-}
-
 /* ===== CONTACT & GUESTBOOK (below) ===== */
 .contact {
-  margin-top: 40px;
+  margin-top: 56px;
   background: var(--ink);
   color: var(--paper);
-  border-radius: 12px;
-  padding: 28px;
+  border-radius: 16px;
+  padding: clamp(22px, 4vw, 40px);
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 32px;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(24px, 5vw, 64px);
 }
 
 .contact h2 {
@@ -315,18 +333,103 @@ h1 {
   margin-bottom: 2px;
 }
 
-/* ===== SMALLER SCREENS ===== */
-@media (max-width: 1000px) {
-  .hero {
-    grid-template-columns: 1fr;
-  }
-  .card-grid {
-    grid-template-columns: repeat(2, 1fr);
+/* The dev notes stretch alongside the full left column. */
+.dev-words {
+  min-width: 0;
+  padding: clamp(24px, 3vw, 40px);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 100% 0, rgba(247, 201, 40, 0.13), transparent 34%),
+    var(--ink);
+  color: var(--paper);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  box-shadow: 8px 8px 0 rgba(217, 210, 192, 0.8);
+}
+
+.dev-words-heading .small-label {
+  color: #d9d4c6;
+  letter-spacing: 1.2px;
+}
+
+.dev-words-heading h2 {
+  max-width: 12ch;
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.08;
+  letter-spacing: -1px;
+}
+
+.dev-note {
+  padding-top: 20px;
+  border-top: 1px solid #4b4945;
+}
+
+.dev-note h3 {
+  margin-bottom: 10px;
+  color: var(--yellow);
+  font-size: 17px;
+}
+
+.dev-note blockquote {
+  margin-bottom: 12px;
+  color: #f0dfb8;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.dev-note cite {
+  display: block;
+  margin-top: 8px;
+  color: #d9d4c6;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+}
+
+.dev-note > p {
+  color: #e0ddd4;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
   }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 760px) {
+  .page { padding: 36px 22px 56px; }
+  .card-grid { gap: 16px; }
   .contact {
     grid-template-columns: 1fr;
   }
+}
+
+@media (max-width: 1100px) and (min-width: 761px) {
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .collective-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .dev-words {
+    height: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .page { padding: 30px 16px 48px; }
+  .card-grid { grid-template-columns: 1fr; }
+  .card { display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: center; }
+  .photo { grid-row: span 2; aspect-ratio: 1 / 1; }
+  .card p { min-height: 0; }
+  .badge { top: 8px; right: 8px; }
+  .site-header { padding-inline: 16px; }
+  .logo span { padding-inline: 3px; font-size: clamp(18px, 5vw, 22px); }
 }

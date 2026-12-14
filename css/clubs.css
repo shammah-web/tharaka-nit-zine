@@ -18,6 +18,9 @@
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   font-family: Arial, Helvetica, sans-serif;
   background: var(--background);
   color: var(--text);
@@ -31,7 +34,8 @@ a {
 
 /* Keeps content centred and not too wide */
 .container {
-  max-width: 1050px;
+  max-width: 1600px;
+  width: 100%;
   margin: 0 auto;
   padding: 0 20px;
 }
@@ -129,7 +133,9 @@ h1 {
 }
 
 .pink-btn.full {
-  display: block;   /* makes the button fill the card width */
+  display: block;
+  width: 100%;
+  overflow-wrap: anywhere;
 }
 
 /* ========== SEARCH + FILTERS ========== */
@@ -180,24 +186,27 @@ h1 {
 /* ========== CLUB CARDS ========== */
 .club-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;   /* two columns */
-  gap: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 1520px;
+  margin-inline: auto;
+  gap: 24px;
   padding-bottom: 50px;
 }
 
 .club-card {
   display: flex;
-  gap: 16px;
+  gap: 14px;
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 20px;
+  padding: 18px;
+  min-width: 0;
 }
 
 /* Round badge */
 .badge {
-  width: 80px;
-  height: 80px;
+  width: clamp(54px, 6vw, 72px);
+  height: clamp(54px, 6vw, 72px);
   flex-shrink: 0;           /* stops the circle from squashing */
   border-radius: 50%;
   display: flex;
@@ -213,6 +222,11 @@ h1 {
 
 .club-info h2 {
   font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+.club-info {
+  min-width: 0;
 }
 
 .meets {
@@ -240,8 +254,85 @@ h1 {
   padding: 30px 0 50px;
 }
 
+/* Future listings stay separate from the searchable club cards. */
+.upcoming {
+  max-width: 1520px;
+  margin: 12px auto 42px;
+}
+
+.upcoming h2 {
+  margin: 4px 0 18px;
+  font-size: 22px;
+}
+
+.upcoming-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.coming-soon-card {
+  position: relative;
+  display: grid;
+  min-height: 190px;
+  place-items: center;
+  overflow: hidden;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  background:
+    radial-gradient(#ddd6c866 1px, transparent 1px) 0 0/14px 14px,
+    var(--card);
+}
+
+.coming-soon-preview {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  opacity: .48;
+  filter: blur(7px);
+}
+
+.preview-icon {
+  width: 82px;
+  height: 82px;
+  flex: 0 0 auto;
+  border: 8px solid #e9c9d6;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+.preview-copy {
+  display: grid;
+  gap: 12px;
+  width: min(28vw, 260px);
+}
+
+.preview-copy i {
+  display: block;
+  height: 13px;
+  border-radius: 8px;
+  background: var(--text);
+}
+
+.preview-copy i:nth-child(2) { width: 82%; }
+.preview-copy i:nth-child(3) { width: 58%; }
+
+.coming-soon-label {
+  position: absolute;
+  padding: 10px 18px;
+  border: 1px solid var(--text);
+  border-radius: 24px;
+  background: var(--text);
+  color: var(--yellow);
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
 /* ========== FOOTER ========== */
 .footer {
+  margin-top: auto;
   background: var(--text);
   color: white;
   padding: 20px 0;
@@ -255,14 +346,53 @@ h1 {
   gap: 10px;
 }
 
-/* ========== MOBILE ========== */
-/* When the screen is narrower than 700px, use one column */
-@media (max-width: 700px) {
+.footer-contact {
+  display: grid;
+  gap: 3px;
+}
+
+.footer-contact a {
+  color: #e9c9d6;
+  font-size: 14px;
+}
+
+.footer-contact a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
   .club-grid {
     grid-template-columns: 1fr;
   }
 
+  .upcoming-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
   h1 {
     font-size: 28px;
   }
+
+  .club-card {
+    padding: 16px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .title-row { padding-top: 48px; padding-bottom: 28px; }
+  .title-row h1 { font-size: clamp(36px, 2.5vw, 48px); }
+  .tools { margin-bottom: 28px; }
+  .club-card { min-height: 190px; padding: 24px; gap: 20px; }
+  .badge { width: 84px; height: 84px; font-size: 38px; }
+  .club-info h2 { font-size: 20px; }
+  .meets { font-size: 13px; }
+  .club-info p { font-size: 15px; }
+  .pink-btn { padding: 11px 20px; font-size: 14px; }
+}
+
+@media (max-width: 360px) {
+  .logo { font-size: 21px; }
+  .logo span { padding-inline: 3px; }
 }

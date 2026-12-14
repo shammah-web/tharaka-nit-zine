@@ -10,8 +10,9 @@
 
   <!-- ===== HEADER ===== -->
   <header class="site-header">
-    <div class="logo" role="img" aria-label="Tharaka 'Nit"><span>T</span><span>H</span><span>A</span><span>R</span><span>A</span><span>K</span><span>A</span><span>'</span><span class="gap"></span><span>N</span><span>I</span><span>T</span></div>
-    <nav class="nav">
+    <a href="index.html" class="logo" aria-label="Tharaka 'Nit home"><span>T</span><span>H</span><span>A</span><span>R</span><span>A</span><span>K</span><span>A</span><span>'</span><span class="gap"></span><span>N</span><span>I</span><span>T</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="index.html">Cover</a>
       <a href="kept-in-26.html">Kept in '26</a>
       <a href="journal.html">Journal</a>
       <a href="clubs.html">Clubs</a>
@@ -20,40 +21,71 @@
   </header>
 
   <main class="page">
+    <div class="collective-layout">
+      <div class="collective-main">
+        <section class="hero">
+          <div class="hero-text">
+            <p class="small-label">04 / BEHIND THE PAGES</p>
+            <h1>The Collective</h1>
+            <p class="intro">Meet the team behind the pages.</p>
+          </div>
 
-    <!-- ===== TOP: title on the left, profile cards on the right ===== -->
-    <section class="hero">
-      <div class="hero-text">
-        <p class="small-label">04 / BEHIND THE PAGES</p>
-        <h1>The Collective</h1>
-        <p class="intro">Meet the team. Click Edit on any card to change the name, picture and description.</p>
+          <div id="card-grid" class="card-grid"></div>
+        </section>
+
+        <section class="contact">
+          <div class="contact-form">
+            <h2>Contact &amp; Guestbook</h2>
+            <p class="contact-sub">Leave a note for the crew.</p>
+
+            <label for="guest-name">Name</label>
+            <input type="text" id="guest-name" placeholder="Your name">
+
+            <label for="guest-message">Message</label>
+            <textarea id="guest-message" placeholder="Write your message"></textarea>
+
+            <button class="btn" id="guest-submit">Submit entry</button>
+          </div>
+
+          <div class="guestbook">
+            <h3>The visitor guestbook</h3>
+            <div id="guest-list"></div>
+          </div>
+        </section>
       </div>
 
-      <!-- JavaScript builds the 8 cards and puts them here -->
-      <div id="card-grid" class="card-grid"></div>
-    </section>
+      <aside class="dev-words" aria-labelledby="dev-words-title">
+        <div class="dev-words-heading">
+          <p class="small-label">A NOTE FROM THE BUILDERS</p>
+          <h2 id="dev-words-title">Word from the Devs</h2>
+        </div>
 
-    <!-- ===== BELOW: Contact & Guestbook ===== -->
-    <section class="contact">
-      <div class="contact-form">
-        <h2>Contact &amp; Guestbook</h2>
-        <p class="contact-sub">Leave a note for the crew.</p>
+        <article class="dev-note">
+          <h3>Shammah</h3>
+          <blockquote>
+            <p>“The Golden age is the most unlikely of all dreams that have been, but for it men have given up their life and strength, for the sake of it prophets have died and been slain, without it people cannot live and will not die.”</p>
+            <cite>— <em>The Adolescent</em> by Dostoevsky</cite>
+          </blockquote>
+          <p>In tech, chasing true engineering mastery is that exact Golden Age. You lose sleep over broken grids, stubborn bugs, and raw lines of code—not because it's easy, but because building something timeless from nothing is the dream that keeps us locking in.</p>
+        </article>
 
-        <label for="guest-name">Name</label>
-        <input type="text" id="guest-name" placeholder="Your name">
+        <article class="dev-note">
+          <h3>Leaky</h3>
+          <blockquote>
+            <p>“No frameworks, no shortcuts—just pure code from the ground up.”</p>
+          </blockquote>
+          <p>Building this without libraries forced us to actually understand how the browser thinks. Every layout shift, interactive card, and saved note here was earned line by line.</p>
+        </article>
 
-        <label for="guest-message">Message</label>
-        <textarea id="guest-message" placeholder="Write your message"></textarea>
-
-        <button class="btn" id="guest-submit">Submit entry</button>
-      </div>
-
-      <div class="guestbook">
-        <h3>The visitor guestbook</h3>
-        <div id="guest-list"></div>
-      </div>
-    </section>
-
+        <article class="dev-note">
+          <h3>Sam</h3>
+          <blockquote>
+            <p>“Small crew, late nights, shipped from scratch.”</p>
+          </blockquote>
+          <p>Three devs, one Git repo, and a shared vision. Locking in on THARAKA 'NIT showed that when you push each other through the tough debugging hours, you can build something people actually want to explore.</p>
+        </article>
+      </aside>
+    </div>
   </main>
 
   <script src="js/collective.js"></script>

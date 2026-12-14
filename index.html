@@ -7,7 +7,6 @@
   <meta name="description" content="Stories, memories and the people behind them, from campus life at Chuka.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,800;1,6..72,400;1,6..72,800&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/journal.css">
   <link rel="stylesheet" href="css/index.css">
 </head>
 <body>
@@ -33,6 +32,14 @@
     </ul>
   </header>
 
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="index.html" aria-current="page">Cover</a>
+    <a href="kept-in-26.html">Kept in ’26</a>
+    <a href="journal.html">Journal</a>
+    <a href="clubs.html">Clubs</a>
+    <a href="collective.html">Collective</a>
+  </nav>
+
   <main id="main">
     <section aria-labelledby="ways-title">
       <h2 id="ways-title">Four ways in</h2>
@@ -57,7 +64,7 @@
         <li>
           <article class="card" id="journal">
             <figure>
-              <img src="images/journal-card.png" alt="Scrapbook-style collage of Tharaka 'Nit campus memories on a corkboard">
+              <img src="images/journal-card.jpeg" alt="Scrapbook-style collage of Tharaka 'Nit campus memories on a corkboard">
               <figcaption>The little things, kept.</figcaption>
             </figure>
             <h3>Journal</h3>
@@ -73,17 +80,22 @@
             <h3>Campus Clubs</h3>
             <p>Campus Clubs &amp; Crew</p>
             <p>Find your people / Chuka</p>
-            <a href="index.html#clubs">Explore Campus Clubs <span aria-hidden="true">→</span></a>
+            <a href="clubs.html">Explore Campus Clubs <span aria-hidden="true">→</span></a>
           </article>
         </li>
 
         <li>
           <article class="card" id="collective">
-            <img src="images/collective.jpg" alt="The Collective badge: stacked hands surrounded by creative and tech tools">
+            <div class="video-frame">
+              <video autoplay muted playsinline preload="metadata" aria-label="The Collective campus crew recording">
+                <source src="videos/collective.mp4" type="video/mp4">
+                Your browser does not support HTML video.
+              </video>
+            </div>
             <h3>The Collective</h3>
             <p>The people behind the pages.</p>
             <p>Independent voices / Shared stories</p>
-            <a href="#collective">Meet The Collective <span aria-hidden="true">→</span></a>
+            <a href="collective.html">Meet The Collective <span aria-hidden="true">→</span></a>
           </article>
         </li>
       </ol>

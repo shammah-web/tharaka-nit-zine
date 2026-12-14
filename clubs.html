@@ -21,7 +21,8 @@
       </a>
 
       <!-- Navigation links -->
-      <nav class="nav">
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Cover</a>
         <a href="kept-in-26.html">01 Kept in '26</a>
         <a href="journal.html">02 Journal</a>
         <a href="clubs.html" class="active">03 Clubs</a>
@@ -39,8 +40,7 @@
         <p class="small-text">03 / Campus crew</p>
         <h1>Campus Clubs</h1>
       </div>
-      <!-- Change the email to yours -->
-      <a href="mailto:you@example.com?subject=Register my club" class="pink-btn">+ Register a Club</a>
+      <a href="mailto:shammahjoe005@gmail.com?subject=Register%20my%20club" class="pink-btn">+ Register a Club</a>
     </div>
 
     <!-- Search box and filter buttons -->
@@ -107,6 +107,27 @@
 
     </section>
 
+    <section class="upcoming" aria-labelledby="upcoming-title">
+      <p class="small-text">More campus communities</p>
+      <h2 id="upcoming-title">New clubs are on the way</h2>
+      <div class="upcoming-grid">
+        <article class="coming-soon-card" aria-label="A future club announcement is coming soon">
+          <div class="coming-soon-preview" aria-hidden="true">
+            <span class="preview-icon"></span>
+            <span class="preview-copy"><i></i><i></i><i></i></span>
+          </div>
+          <span class="coming-soon-label">Coming soon</span>
+        </article>
+        <article class="coming-soon-card" aria-label="A future club announcement is coming soon">
+          <div class="coming-soon-preview" aria-hidden="true">
+            <span class="preview-icon"></span>
+            <span class="preview-copy"><i></i><i></i><i></i></span>
+          </div>
+          <span class="coming-soon-label">Coming soon</span>
+        </article>
+      </div>
+    </section>
+
     <!-- Shown by JavaScript when nothing matches -->
     <p id="noResults" class="no-results">No clubs found. Try another search.</p>
 
@@ -115,12 +136,17 @@
   <!-- ========== FOOTER ========== -->
   <footer class="footer">
     <div class="container footer-inner">
-      <strong>Contact Us</strong>
-      <a href="mailto:you@example.com" class="pink-btn">Contact Us</a>
+      <div class="footer-contact">
+        <strong>Contact Us</strong>
+        <a href="mailto:shammahjoe005@gmail.com">shammahjoe005@gmail.com</a>
+        <a href="https://www.instagram.com/jo3.metry/" target="_blank" rel="noopener noreferrer">@jo3.metry on Instagram</a>
+        <a href="https://wa.me/254117090500" target="_blank" rel="noopener noreferrer">WhatsApp: 0117090500</a>
+      </div>
+      <a href="mailto:shammahjoe005@gmail.com?subject=Contact%20Tharaka%20%27Nit" class="pink-btn">Send an email</a>
     </div>
   </footer>
 
   <!-- Connects the JavaScript file (the behaviour) -->
-      <script src="js/club.js"></script>
+  <script src="js/clubs.js"></script>
 </body>
 </html>
