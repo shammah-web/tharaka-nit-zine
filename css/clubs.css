@@ -1,4 +1,4 @@
-/* ========== COLOURS (change them here) ========== */
+
 :root {
   --background: #f3efe6;
   --card: #fbf9f4;
@@ -10,7 +10,7 @@
   --green: #2f6b4a;
 }
 
-/* ========== BASIC RESET ========== */
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -32,7 +32,7 @@ a {
   text-decoration: none;
 }
 
-/* Keeps content centred and not too wide */
+
 .container {
   max-width: 1600px;
   width: 100%;
@@ -40,7 +40,7 @@ a {
   padding: 0 20px;
 }
 
-/* ========== HEADER ========== */
+
 .header {
   border-bottom: 1px solid var(--border);
   padding: 16px 0;
@@ -54,7 +54,7 @@ a {
   gap: 12px;
 }
 
-/* Logo */
+
 .logo {
   font-size: 26px;
   font-weight: bold;
@@ -72,7 +72,7 @@ a {
 .c4 { background: #e4dccb; }
 .c5 { background: var(--pink); color: white; }
 
-/* Navigation */
+
 .nav {
   display: flex;
   gap: 8px;
@@ -91,13 +91,13 @@ a {
   background: #ece6d8;
 }
 
-/* The page you are on */
+
 .nav a.active {
   background: var(--text);
   color: white;
 }
 
-/* ========== TITLE ROW ========== */
+
 .title-row {
   display: flex;
   justify-content: space-between;
@@ -116,7 +116,7 @@ h1 {
   font-size: 34px;
 }
 
-/* ========== PINK BUTTON (used many times) ========== */
+
 .pink-btn {
   display: inline-block;
   background: var(--pink);
@@ -138,7 +138,7 @@ h1 {
   overflow-wrap: anywhere;
 }
 
-/* ========== SEARCH + FILTERS ========== */
+
 .tools {
   display: flex;
   justify-content: space-between;
@@ -177,13 +177,13 @@ h1 {
   background: #ece6d8;
 }
 
-/* The selected filter */
+
 .filter-btn.active {
   background: var(--text);
   color: white;
 }
 
-/* ========== CLUB CARDS ========== */
+
 .club-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -203,11 +203,11 @@ h1 {
   min-width: 0;
 }
 
-/* Round badge */
+
 .badge {
   width: clamp(54px, 6vw, 72px);
   height: clamp(54px, 6vw, 72px);
-  flex-shrink: 0;           /* stops the circle from squashing */
+  flex-shrink: 0;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -246,15 +246,15 @@ h1 {
   margin-bottom: 8px;
 }
 
-/* Message when no club matches */
+
 .no-results {
-  display: none;            /* hidden until JavaScript shows it */
+  display: none;
   text-align: center;
   color: var(--grey);
   padding: 30px 0 50px;
 }
 
-/* Future listings stay separate from the searchable club cards. */
+
 .upcoming {
   max-width: 1520px;
   margin: 12px auto 42px;
@@ -330,7 +330,7 @@ h1 {
   text-transform: uppercase;
 }
 
-/* ========== FOOTER ========== */
+
 .footer {
   margin-top: auto;
   background: var(--text);

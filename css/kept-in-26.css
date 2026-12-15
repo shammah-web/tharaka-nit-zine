@@ -1,4 +1,4 @@
-/* ---------- Page basics ---------- */
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -37,7 +37,7 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
-/* ---------- Header ---------- */
+
 .strip {
   padding: 8px 0;
   background-color: #e9e5da;
@@ -79,7 +79,7 @@ header .wrap {
 .logo span:last-child { background-color: #e82a7d; color: white; }
 .logo .gap { margin-left: 12px; }
 
-/* ---------- Navigation ---------- */
+
 nav ul {
   display: flex;
   flex-wrap: wrap;
@@ -110,7 +110,7 @@ nav a:hover {
   color: #1d1d1d;
 }
 
-/* ---------- Form and vault ---------- */
+
 .top {
   display: flex;
   gap: 24px;
@@ -227,7 +227,7 @@ textarea {
   cursor: pointer;
 }
 
-/* ---------- Stats and filters ---------- */
+
 .stats {
   display: flex;
   gap: 14px;
@@ -285,7 +285,7 @@ fieldset {
   color: #f8d02e;
 }
 
-/* ---------- Scraps ---------- */
+
 .bar {
   display: flex;
   flex-wrap: wrap;
@@ -332,7 +332,7 @@ fieldset {
 .scrap.straight { transform: none; }
 .scrap[hidden] { display: none; }
 
-/* Tape */
+
 .scrap::before {
   content: "";
   position: absolute;
@@ -396,7 +396,7 @@ mark {
   cursor: pointer;
 }
 
-/* ---------- Photos ---------- */
+
 .photo {
   position: absolute;
   z-index: 1;
@@ -422,7 +422,7 @@ mark {
 .scrap:nth-child(3n+2) .photo { transform: rotate(5deg); }
 .scrap:nth-child(3n) .photo { transform: rotate(3deg); }
 
-/* ---------- Contact ---------- */
+
 .contact {
   display: flex;
   flex-wrap: wrap;
@@ -460,7 +460,7 @@ mark {
 .contact-actions a:nth-child(2) { background-color: #f8f5ec; color: #1d1d1d; }
 .contact-actions a:nth-child(3) { background-color: #f8d02e; color: #1d1d1d; }
 
-/* ---------- Small screens ---------- */
+
 @media (max-width: 1100px) {
   .scrap { width: calc(50% - 12px); }
 }

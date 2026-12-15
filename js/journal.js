@@ -1,4 +1,4 @@
-// ---------- 1. Tickets: click to toggle "GOING" ----------
+
 var tickets = document.querySelectorAll(".ticket");
 
 tickets.forEach(function (ticket) {
@@ -8,7 +8,7 @@ tickets.forEach(function (ticket) {
 });
 
 
-// ---------- 2. Polaroids: click to straighten ----------
+
 var polaroids = document.querySelectorAll(".polaroid");
 
 polaroids.forEach(function (polaroid) {
@@ -18,7 +18,7 @@ polaroids.forEach(function (polaroid) {
 });
 
 
-// ---------- 3. Essay modal ----------
+
 var essays = {
   little: {
     title: "The Little Things",
@@ -48,7 +48,7 @@ document.getElementById("modal-close").addEventListener("click", function () {
   modal.classList.toggle("open");
 });
 
-// Click the dark background to close too
+
 modal.addEventListener("click", function (event) {
   if (event.target === modal) {
     modal.classList.toggle("open");
@@ -56,11 +56,11 @@ modal.addEventListener("click", function (event) {
 });
 
 
-// ---------- 4. Poll with localStorage ----------
+
 var pollOptions = document.querySelectorAll(".poll-option");
 var pollTotal = document.getElementById("poll-total");
 
-// Load saved votes, or start with some sample numbers
+
 var votes = JSON.parse(localStorage.getItem("pollVotes"));
 if (votes === null) {
   votes = { chai: 24, noodles: 31, energy: 12, coffee: 18 };
@@ -107,7 +107,7 @@ pollOptions.forEach(function (option) {
 showPoll();
 
 
-// ---------- 5. Secret Admirer wall ----------
+
 var blockedWords = ["stupid", "idiot", "hate", "ugly", "loser"];
 
 var noteText = document.getElementById("note-text");
@@ -124,7 +124,7 @@ document.getElementById("post-btn").addEventListener("click", function () {
     return;
   }
 
-  // .some() is true if ANY blocked word appears in the note
+
   var lower = (text + " " + ps).toLowerCase();
   var isBlocked = blockedWords.some(function (word) {
     return lower.includes(word);
@@ -137,7 +137,7 @@ document.getElementById("post-btn").addEventListener("click", function () {
 
   noteError.textContent = "";
 
-  // Build the new note
+
   var note = document.createElement("div");
   note.className = "secret";
 
@@ -163,7 +163,7 @@ document.getElementById("post-btn").addEventListener("click", function () {
   notePs.value = "";
 });
 
-// Unseal P.S.: one listener on the list works for old AND new notes
+
 notesList.addEventListener("click", function (event) {
   if (event.target.classList.contains("unseal-btn")) {
     var note = event.target.parentElement;

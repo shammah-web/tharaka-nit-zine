@@ -1,4 +1,4 @@
-// A simple grey person icon used until a real picture is added.
+
 var defaultPicture =
   "data:image/svg+xml;utf8," +
   encodeURIComponent(
@@ -17,7 +17,7 @@ var profiles = [
 
 var grid = document.getElementById("card-grid");
 
-// Render the fixed profile list.
+
 function showCards() {
   grid.innerHTML = "";
 
@@ -43,8 +43,8 @@ function escapeText(text) {
 showCards();
 
 
-// ===== GUESTBOOK (below the cards) =====
-// A few starting notes. New entries are added at the top.
+
+
 var guestNotes = [
   { name: "Visitor", message: "Great work, team! Love the campus stories." },
   { name: "Visitor", message: "Proud of this crew. Keep going!" }

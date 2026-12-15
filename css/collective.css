@@ -1,15 +1,15 @@
-/* ===== COLORS (change them here, in one place) ===== */
+
 :root {
-  --cream: #f1ece0;       /* page background */
-  --paper: #faf7ef;       /* light surfaces */
-  --ink: #222222;         /* dark cards, text */
-  --line: #d9d2c0;        /* borders */
-  --pink: #e8336f;        /* buttons */
-  --yellow: #f7c928;      /* badges */
-  --green: #2f6b4f;       /* badge accent */
+  --cream: #f1ece0;
+  --paper: #faf7ef;
+  --ink: #222222;
+  --line: #d9d2c0;
+  --pink: #e8336f;
+  --yellow: #f7c928;
+  --green: #2f6b4f;
 }
 
-/* ===== BASICS ===== */
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -23,7 +23,7 @@ body {
   line-height: 1.5;
 }
 
-/* ===== HEADER ===== */
+
 .site-header {
   display: flex;
   justify-content: space-between;
@@ -34,7 +34,7 @@ body {
   border-bottom: 1px solid var(--line);
 }
 
-/* Logo: every letter sits on its own cut-out tile */
+
 .logo {
   display: flex;
   align-items: center;
@@ -59,11 +59,11 @@ body {
   background: none;
 }
 
-/* colors repeat: yellow, pink, cream */
+
 .logo span:nth-child(3n+2) { background: #f4b6c8; }
 .logo span:nth-child(3n+3) { background: #e6dcc3; }
 
-/* small tilts and mixed fonts, like a cut-out note */
+
 .logo span:nth-child(odd)  { transform: rotate(-3deg); font-family: Georgia, serif; }
 .logo span:nth-child(even) { transform: rotate(2deg);  font-family: "Arial Black", Arial, sans-serif; }
 .logo span:nth-child(4n)   { font-family: "Courier New", monospace; }
@@ -90,7 +90,7 @@ body {
   border-color: var(--ink);
 }
 
-/* ===== PAGE LAYOUT ===== */
+
 .page {
   max-width: 1600px;
   margin: 0 auto;
@@ -239,7 +239,7 @@ h1 {
   min-height: 42px;
 }
 
-/* ===== BUTTONS ===== */
+
 .btn {
   background: var(--pink);
   color: var(--paper);
@@ -264,7 +264,7 @@ h1 {
   outline-offset: 2px;
 }
 
-/* ===== CONTACT & GUESTBOOK (below) ===== */
+
 .contact {
   margin-top: 56px;
   background: var(--ink);
@@ -333,7 +333,7 @@ h1 {
   margin-bottom: 2px;
 }
 
-/* The dev notes stretch alongside the full left column. */
+
 .dev-words {
   min-width: 0;
   padding: clamp(24px, 3vw, 40px);
